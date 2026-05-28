@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleInspo - Хувцаслалтын Санаанууд</title>
+    <style>
+        /* Ерөнхий загвар */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: #111;
+            margin-bottom: 10px;
+        }
+
+        /* Стил сонгох товчнууд */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #111;
+            color: #fff;
+            border-color: #111;
+        }
+
+        /* Хувцасны зургуудын хэсэг */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .card-info .tag {
+            display: inline-block;
+            background-color: #f0f0f0;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .card-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .card-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>StyleInspo</h1>
+        <p>Өөрийн сонирхдог стилиэ сонгон хувцаслалтын санаа аваарай</p>
+        
+        <!-- Стил шүүх товчнууд -->
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterStyle('all')">Бүгд</button>
+            <button class="filter-btn" onclick="filterStyle('casual')">Casual (Өдөр тутмын)</button>
+            <button class="filter-btn" onclick="filterStyle('streetwear')">Streetwear</button>
+            <button class="filter-btn" onclick="filterStyle('vintage')">Vintage</button>
+            <button class="filter-btn" onclick="filterStyle('minimalist')">Minimalist</button>
+        </div>
+    </header>
+
+    <main class="gallery-container">
+        <div class="gallery" id="gallery">
+            <!-- Энд зургуудын дата жагсаалтаар орно -->
+        </div>
+    </main>
+
+    <script>
+        // Хувцасны дата (Жишээ зургууд оруулав. Та дараа нь зургийн линк болон тайлбарыг солиорой)
+        const clothesData = [
+            {
+                id: 1,
+                title: "Өдөр тутмын чөлөөт загвар",
+                style: "casual",
+                desc: "Жинсэн өмд, цагаар пүүз болон чөлөөт цамцны хослол.",
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 2,
+                title: "Орчин үеийн Стрийт стайл",
+                style: "streetwear",
+                desc: "Oversized юүдэнтэй цамц, карго өмд болон тренд пүүз.",
+                image: "https://images.unsplash.com/photo-1509281373149-e957c6296406?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 3,
+                title: "Минималист цэвэрхэн төрх",
+                style: "minimalist",
+                desc: "Төвлөрсөн өнгө, цулгуй пиджак болон шулуун өмд.",
+                image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 4,
+                title: "90-ээд оны Винтаж стиль",
+                style: "vintage",
+                desc: "Хуучны загвартай савхин хүрэм, өргөн жинс.",
+                image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 5,
+                title: "Casual солонгос тренд",
+                style: "casual",
+                desc: "Даавуун өмд, зөөлөн өнгийн кардиган цамц.",
+                image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 6,
+                title: "Граффити Стрийт дизайн",
+                style: "streetwear",
+                desc: "Хээтэй цамц, аксессуар болон өвөрмөц хослол.",
+                image: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=500&auto=format&fit=crop&q=60"
+            }
+        ];
+
+        // Вэбсайт ачаалагдахад зургуудыг харуулах функц
+        function displayClothes(data) {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = ""; // Хуучин зургуудыг устгах
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}">
+                    <div class="card-info">
+                        <span class="tag">${item.style}</span>
+                        <h3>${item.title}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+
+        // Стилээр шүүж харуулах функц
+        function filterStyle(styleName) {
+            // Идэвхтэй товчны өнгийг солих
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if(styleName === 'all') {
+                displayClothes(clothesData);
+            } else {
+                const filteredData = clothesData.filter(item => item.style === styleName);
+                displayClothes(filteredData);
+            }
+        }
+
+        // Анхны ачаалалтаар бүх зургийг харуулна
+        displayClothes(clothesData);
+    </script>
+</body>
+</html>
